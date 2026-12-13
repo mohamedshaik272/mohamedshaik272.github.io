@@ -4136,13 +4136,13 @@ myPopMatrix();</code></pre>
   </div>
 </div>
 
-<div data-scope="7" data-slides="W8-28 W8-30 W8-31 W8-32 W8-33 W8-34 W8-35" class="topic" id="w8-70"><h3>The 2D robot arm, three methods</h3>
+<div data-scope="7" data-slides="W8-28 W8-29 W8-30 W8-31 W8-32 W8-33 W8-34 W8-35" class="topic" id="w8-70"><h3>The 2D robot arm, three methods</h3>
   <div class="idea"><h4>The idea</h4>
     <p>A robot arm with three segments O to A, A to B and B to C, starting flat on the x axis. The first joint turns by \(\alpha\) at O, the second by \(\beta\) at A and the third by \(\gamma\) at B. Each joint is a clock hand, rotate about the joint by translating it to the origin, rotating and translating back (<a class="cite" href="slides/W8-28.jpg" data-s="W8-28">W8 p.28</a>, Lesson 8 video).</p>
     <p>Chen shows three ways to build it. Methods I and III need the transformed positions of the joints on the CPU before they can build the next matrix. Method II only uses the original A and B, which never change, so it can send one matrix to the vertex shader per segment and never read anything back. Method II is the one Chen calls practical and the traditional OpenGL way (<a class="cite" href="slides/W8-33.jpg" data-s="W8-33">W8 p.33</a>, Lesson 8 video).</p>
   </div>
   <div class="know"><h4>What to know</h4>
-    <p><b>Method I</b> (<a class="cite" href="slides/W8-30.jpg" data-s="W8-30">W8 p.30</a>). Rotate all three points about O by \(\alpha\), then rotate the outer two about the new \(A_f\) by \(\beta\), then the last one about the new \(B_f\) by \(\gamma\). Each step needs the result of the step before.</p>
+    <p><b>Method I</b> (<a class="cite" href="slides/W8-29.jpg" data-s="W8-29">W8 p.29</a> shows all three side by side, <a class="cite" href="slides/W8-30.jpg" data-s="W8-30">W8 p.30</a>). Rotate all three points about O by \(\alpha\), then rotate the outer two about the new \(A_f\) by \(\beta\), then the last one about the new \(B_f\) by \(\gamma\). Each step needs the result of the step before.</p>
 <pre><code>my2dLoadIdentity(); // Af=R(a)A; B1=R(a)B; C1=R(a)C;
 my2dRotatef(a); transVertex(A, Af); transVertex(B, B1); transVertex(C, C1);
 Draw (O, Af); my2dLoadIdentity(); // M=T(Af)R(b)T(-Af);
